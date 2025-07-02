@@ -38,21 +38,85 @@ Run the bot with `npm start` and enjoy!
 
 `--sequence` (default: null) — the sequence of actions to perform. Example: `npm start -- --sequence=swipeNext,swipeNext,likePost`.
 
+`--platform` (default: ios) — the platform to use. Options: `ios` or `android`. Example: `npm start -- --platform=android`.
+
+## Platform Support
+
+The bot now supports both iOS and Android platforms with different configurations:
+
+### iOS (Default)
+- Uses iOS-specific voice commands
+- Single audio file per action
+- Optimized for iOS Voice Control
+
+### Android
+- Uses Android-specific voice commands
+- Simplified action set (basic interactions only)
+- Focuses on reliable actions: swiping, liking, saving, and commenting
+- Automatically executes `finalAction` (home button) at the end to exit cleanly
+
+### Platform-Specific Audio Files
+
+The bot automatically uses the correct audio files based on the platform:
+
+- **iOS**: Uses files from `voice-actions/ios/`
+- **Android**: Uses files from `voice-actions/android/`
+
+### Available Actions by Platform
+
+| Action | iOS Audio File | Android Audio File |
+|--------|----------------|-------------------|
+| swipeNext | swipe-next.mp3 | swipe-up.mp3 |
+| swipePrevious | swipe-previous.mp3 | swipe-down.mp3 |
+| likePost | like-post.mp3 | tap-like.mp3 |
+| savePost | save-post.mp3 | tap-favorites.mp3 |
+| openComments | open-comments.mp3 | tap-comments.mp3 + tap-close.mp3 |
+| openProfile | open-profile.mp3 | ❌ Not available |
+| openShop | open-shop.mp3 | ❌ Not available |
+| openInbox | open-inbox.mp3 | ❌ Not available |
+| finalAction | ❌ Not available | tap-home.mp3 (final action) |
+
 ## Internal configuration
 
-You'll find `VOICE_ACTIONS` in the `index.js` file. You can change the duration and the frequency of the actions.
+You'll find `PLATFORM_ACTIONS` in the `config.js` file. You can change the duration and the frequency of the actions for each platform.
+
+### Final Action Configuration
+
+The `finalAction` is automatically executed at the end of each session to exit cleanly. To enable it for a platform:
+
+1. **For Android** (already configured):
+   ```javascript
+   finalAction: {
+     audioFiles: ['tap-home.mp3'], 
+     duration: 3000, 
+     emoji: '🏠',
+   },
+   ```
+
+2. **For iOS** (uncomment and configure):
+   ```javascript
+   finalAction: {
+     audioFiles: ['your-exit-command.mp3'],
+     duration: 3000,
+     emoji: '🏠',
+   },
+   ```
+
+The bot will automatically detect and execute the `finalAction` if it's configured for the current platform.
 
 It basically works like this:
 - Swipe next is the continuous default action.
 - Each other action has a minimum X and maximum Y interval of appearing. Meaning that the action will appear after X to Y posts swiped.
 - If an action is performed, the current interval is reset to 0.
 - For each action, we suppose the end state is the same as the start state. Meaning that if you perform an action on the FYP, the next action will be on the FYP.
+- Android actions can include multiple audio files that play concurrently for complex voice command sequences.
 
 ## Notes
 
 - I'd advise you to do the first 30 minutes after the creation of your account yourself so you make sure the content is curated.
 - The bot might encounter some blocking steps from TikTok like a modal or a popup. Make sure you keep an eye on the bot and restart it if it gets stuck.
 - 100% safety is not guaranteed. Use at your own risk.
+- Android Voice Control may require different setup than iOS. Make sure to configure your Android device's accessibility settings appropriately.
 
 ## Contact
 
