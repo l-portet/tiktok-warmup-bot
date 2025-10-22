@@ -40,6 +40,7 @@ const PLATFORM_ACTIONS = {
       minInterval: 10, 
       maxInterval: 15, 
       emoji: '👤',
+      enabled: false, // Disabled by default
     },
     openShop: {
       audioFiles: ['open-shop.mp3'], 
@@ -47,6 +48,7 @@ const PLATFORM_ACTIONS = {
       minInterval: 30, 
       maxInterval: 35, 
       emoji: '🛍️',
+      enabled: false, // Disabled by default
     },
     openInbox: {
       audioFiles: ['open-inbox.mp3'], 
@@ -54,6 +56,7 @@ const PLATFORM_ACTIONS = {
       minInterval: 30, 
       maxInterval: 35, 
       emoji: '📥',
+      enabled: false, // Disabled by default
     },
   },
   android: {

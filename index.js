@@ -73,7 +73,8 @@ const random = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 const generateThresholds = (swipeCount) => {
   const thresholds = {};
   for (const [key, action] of Object.entries(VOICE_ACTIONS)) {
-    if (action.minInterval && action.maxInterval) {
+    // Skip disabled actions and actions without intervals
+    if (action.minInterval && action.maxInterval && action.enabled !== false) {
       thresholds[key] =
         swipeCount + random(action.minInterval, action.maxInterval);
     }
@@ -200,6 +201,10 @@ const runSequence = async (sequence) => {
     swipeCount++;
     if (!VOICE_ACTIONS[actionKey]) {
       console.log(chalk.red(`Unknown action: ${actionKey}`));
+      continue;
+    }
+    if (VOICE_ACTIONS[actionKey].enabled === false) {
+      console.log(chalk.yellow(`Skipping disabled action: ${actionKey}`));
       continue;
     }
     await perform(actionKey, swipeCount, spinner);

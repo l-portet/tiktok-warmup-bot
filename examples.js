@@ -37,7 +37,7 @@ const examples = [
   {
     title: 'iOS Custom Sequence',
     command: 'npm start -- --sequence=swipeNext,swipeNext,likePost,swipeNext,openComments',
-    description: 'Run a custom sequence of actions on iOS'
+    description: 'Run a custom sequence of actions on iOS (openProfile, openShop, openInbox are disabled by default)'
   },
   {
     title: 'Android Custom Sequence',

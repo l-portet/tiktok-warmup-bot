@@ -10,7 +10,7 @@ Run `npm install` to install the dependencies.
 
 The trick is to use the Voice Control feature on your iOS device to perform some actions.
 
-Enabling Voice Control:
+Enabling Voice Control (iOS):
   
 ![ScreenRecording_06-04-2025 23-36-18_1 (1)](https://github.com/user-attachments/assets/030e8aa9-ca96-4f9e-8cb8-3977a355219b)
 
@@ -103,6 +103,23 @@ The `finalAction` is automatically executed at the end of each session to exit c
    ```
 
 The bot will automatically detect and execute the `finalAction` if it's configured for the current platform.
+
+### Disabling Actions
+
+You can disable specific actions by setting `enabled: false` in the configuration:
+
+```javascript
+openProfile: {
+  audioFiles: ['open-profile.mp3'], 
+  duration: 7000, 
+  minInterval: 10, 
+  maxInterval: 15, 
+  emoji: '👤',
+  enabled: false, // This action will be skipped
+},
+```
+
+Disabled actions will be ignored during both regular warmup sessions and custom sequences.
 
 It basically works like this:
 - Swipe next is the continuous default action.
